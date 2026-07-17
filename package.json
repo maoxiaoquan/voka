@@ -14,6 +14,8 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "pnpm -r run typecheck",
+    "docs": "pnpm --filter viko-docs dev",
+    "docs:build": "pnpm --filter viko-docs build",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "pnpm build && changeset publish"

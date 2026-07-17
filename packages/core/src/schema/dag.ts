@@ -68,6 +68,28 @@ export function buildGraph(artifacts: LoadedArtifact[]): BuildGraphResult {
           errors.push(dangling(a, target, 'spec.requires'));
         }
       }
+      // spec.applies-skills -> skill（反向跨引用：spec 声明适用的 skill 必须存在）
+      const appliesSkills = asStringArray(fm['applies-skills']);
+      for (const skillName of appliesSkills) {
+        edges.push({
+          source: a.id,
+          target: skillName,
+          reason: 'skill.applies-to',
+          fromPath: a.relativePath,
+        });
+        const targetKind = nodes.get(skillName);
+        if (!targetKind) {
+          errors.push(dangling(a, skillName, 'skill.applies-to'));
+        } else if (targetKind !== 'skill') {
+          errors.push({
+            code: 'DANGLING_REF',
+            message: `applies-skills "${skillName}" must reference a skill, found ${targetKind}`,
+            path: a.relativePath,
+            artifactId: a.id,
+            ref: skillName,
+          });
+        }
+      }
     }
 
     // change.target-spec -> spec（且目标必须是 spec）

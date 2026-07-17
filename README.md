@@ -2,6 +2,8 @@
 
 > Contracts, workflows, and skills for any AI coding agent.
 
+📚 **Docs:** [viko docs](https://your-org.github.io/viko/) · 📦 **Install:** `npx @viko/cli init` (once published)
+
 **viko** gives every AI coding tool — Claude Code, Cursor, Codex, Windsurf, Gemini, and more — the same project specs, the same skills, and a shared development state, so an agent can pick up exactly where another one left off.
 
 Write a spec once. Run `viko generate`. Every tool your team uses gets the same rules.
@@ -26,20 +28,40 @@ Unlike writing specs in a single tool's format, viko artifacts are tool-agnostic
 
 ```bash
 # In your project
-node /path/to/viko/packages/cli/dist/index.js init
+viko init
 
 # Write a spec
-node .../cli/dist/index.js new spec --id user-auth --title "User Authentication"
+viko new spec --id user-auth --title "User Authentication"
 # -> creates viko/specs/user-auth/spec.md  (edit it)
 
 # Validate the whole project (DAG, dangling refs, cycles)
-node .../cli/dist/index.js validate --graph
+viko validate --graph
 
 # Generate skills into every AI tool you use
-node .../cli/dist/index.js generate --tools claude,cursor,codex
+viko generate --tools claude,cursor,codex
 ```
 
 After `generate`, your `.claude/skills/`, `.cursor/skills/`, `.codex/skills/` each contain identical, validated skills.
+
+<details>
+<summary><b>Not published yet? Run from source</b></summary>
+
+Until viko is on npm, run the built CLI directly:
+
+```bash
+git clone https://github.com/your-org/viko && cd viko && pnpm install && pnpm build
+# Then call it from anywhere:
+node /absolute/path/to/viko/packages/cli/dist/index.js init
+```
+
+Or, for a `viko` command in your shell, link it:
+
+```bash
+cd viko && pnpm --filter @viko/cli link --global
+viko init
+```
+
+</details>
 
 ## The handoff (the core idea)
 

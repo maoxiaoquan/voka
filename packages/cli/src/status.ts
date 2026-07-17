@@ -61,35 +61,30 @@ export function buildHandoff(
   // 当前开发状态（最重要！换工具时接手者看这段）
   if (sessions.length > 0) {
     for (const sess of sessions) {
-      const fm = sess.frontmatter as {
-        title?: string;
-        'target-spec'?: string;
-        'current-tasks'?: string[];
-        'completed-tasks'?: string[];
-        'next-steps'?: string[];
-        'open-questions'?: string[];
-        'last-agent'?: string;
-        'updated-at'?: string;
-      };
+      const fm = sess.frontmatter as Record<string, unknown>;
+      const currentTasks = asStringList(fm['current-tasks']);
+      const completedTasks = asStringList(fm['completed-tasks']);
+      const nextSteps = asStringList(fm['next-steps']);
+      const openQuestions = asStringList(fm['open-questions']);
       lines.push(`## 🟡 Active Session: ${sess.id}\n`);
-      lines.push(`> ${fm.title ?? ''}`);
+      lines.push(`> ${String(fm.title ?? '')}`);
       if (fm['last-agent'] || fm['updated-at']) {
-        lines.push(`> last: ${fm['last-agent'] ?? '?'} @ ${fm['updated-at'] ?? '?'}`);
+        lines.push(`> last: ${String(fm['last-agent'] ?? '?')} @ ${String(fm['updated-at'] ?? '?')}`);
       }
-      if (fm['target-spec']) lines.push(`- **Target spec**: \`${fm['target-spec']}\``);
-      if (fm['current-tasks']?.length) {
-        lines.push(`- **In progress**: ${fm['current-tasks'].join(', ')}`);
+      if (fm['target-spec']) lines.push(`- **Target spec**: \`${String(fm['target-spec'])}\``);
+      if (currentTasks.length) {
+        lines.push(`- **In progress**: ${currentTasks.join(', ')}`);
       }
-      if (fm['completed-tasks']?.length) {
-        lines.push(`- **Done**: ${fm['completed-tasks'].join(', ')}`);
+      if (completedTasks.length) {
+        lines.push(`- **Done**: ${completedTasks.join(', ')}`);
       }
-      if (fm['next-steps']?.length) {
+      if (nextSteps.length) {
         lines.push('- **Next steps**:');
-        for (const n of fm['next-steps']) lines.push(`  - ${n}`);
+        for (const n of nextSteps) lines.push(`  - ${n}`);
       }
-      if (fm['open-questions']?.length) {
+      if (openQuestions.length) {
         lines.push(`- **⚠️ Open questions (read before continuing)**:`);
-        for (const q of fm['open-questions']) lines.push(`  - ${q}`);
+        for (const q of openQuestions) lines.push(`  - ${q}`);
       }
       lines.push('');
     }
@@ -116,4 +111,22 @@ export function buildHandoff(
 function truncate(s: string, max: number): string {
   const flat = s.replace(/\s+/g, ' ').trim();
   return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
+}
+
+/**
+ * 把 frontmatter 里的数组字段规整成 string[]。
+ * 防御 YAML 把 `- key: value` 解析成对象、或字段本就不是数组的情况，
+ * 避免 status 输出 `[object Object]`。对象元素降级成可读字符串。
+ */
+function asStringList(v: unknown): string[] {
+  if (!Array.isArray(v)) return [];
+  return v.map((item) => {
+    if (typeof item === 'string') return item;
+    if (item && typeof item === 'object') {
+      // YAML mapping：把 { key: value } 渲染成 "key: value"
+      const entries = Object.entries(item as Record<string, unknown>);
+      return entries.map(([k, val]) => `${k}: ${val}`).join('; ');
+    }
+    return String(item);
+  });
 }

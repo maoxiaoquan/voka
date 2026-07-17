@@ -16,3 +16,6 @@ coverage
 .codex/
 .crush/
 .gemini/
+
+# VitePress 构建缓存（dist 已被上面 dist 规则覆盖）
+.vitepress/cache/
