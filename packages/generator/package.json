@@ -1,0 +1,37 @@
+{
+  "name": "@viko/generator",
+  "version": "0.0.2",
+  "description": "Generate Viko artifacts into each AI tool's directory, with manifest tracking.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@viko/adapters": "workspace:*",
+    "@viko/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

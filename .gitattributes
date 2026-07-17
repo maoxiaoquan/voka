@@ -1,0 +1,8 @@
+# 统一用 LF 换行符，避免跨平台（Windows/Mac/Linux）协作时的 line-ending 冲突
+* text=auto eol=lf
+
+# 二进制文件不做换行符转换
+*.png binary
+*.jpg binary
+*.ico binary
+*.lock binary

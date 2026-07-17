@@ -1,0 +1,18 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.vitepress/cache
+.vitepress/dist
+.DS_Store
+*.log
+.env
+.env.local
+
+# 生成到各 AI 工具目录的产物（由 viko generate 产生，不入库）
+.claude/
+.cursor/
+.windsurf/
+.codex/
+.crush/
+.gemini/
