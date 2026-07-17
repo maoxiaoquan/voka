@@ -2,7 +2,7 @@
 
 > Contracts, workflows, and skills for any AI coding agent.
 
-📚 **Docs:** [viko docs](https://your-org.github.io/viko/) · 📦 **Install:** `npx @viko/cli init` (once published)
+📚 **Docs:** [viko docs](https://maoxiaoquan.github.io/viko/) · 📦 **Install:** `npx @viko/cli init` (once published)
 
 **viko** gives every AI coding tool — Claude Code, Cursor, Codex, Windsurf, Gemini, and more — the same project specs, the same skills, and a shared development state, so an agent can pick up exactly where another one left off.
 
@@ -49,7 +49,7 @@ After `generate`, your `.claude/skills/`, `.cursor/skills/`, `.codex/skills/` ea
 Until viko is on npm, run the built CLI directly:
 
 ```bash
-git clone https://github.com/your-org/viko && cd viko && pnpm install && pnpm build
+git clone https://github.com/maoxiaoquan/viko && cd viko && pnpm install && pnpm build
 # Then call it from anywhere:
 node /absolute/path/to/viko/packages/cli/dist/index.js init
 ```

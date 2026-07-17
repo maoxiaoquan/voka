@@ -40,6 +40,6 @@ interface ToolAdapter {
 1. Add the adapter (or the `derivedFrom` line)
 2. Add the tool to any dry-run / snapshot test
 3. `viko generate --tools your-tool --dry-run` should list the expected files
-4. Open a PR — see [CONTRIBUTING](https://github.com/your-org/viko/blob/main/CONTRIBUTING.md)
+4. Open a PR — see [CONTRIBUTING](https://github.com/maoxiaoquan/viko/blob/main/CONTRIBUTING.md)
 
 Each new tool is a great first issue. The bar is low on purpose — viko should work with every tool, and the architecture is designed so that adding one stays cheap.

@@ -17,7 +17,7 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Concepts', link: '/concepts/layers' },
       { text: 'Reference', link: '/reference/commands' },
-      { text: 'GitHub', link: 'https://github.com/your-org/viko' },
+      { text: 'GitHub', link: 'https://github.com/maoxiaoquan/viko' },
     ],
 
     sidebar: {
@@ -63,7 +63,7 @@ export default defineConfig({
       ],
     },
 
-    socialLinks: [{ icon: 'github', link: 'https://github.com/your-org/viko' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/maoxiaoquan/viko' }],
 
     footer: {
       message: 'Released under the MIT License.',
