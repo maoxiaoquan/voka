@@ -66,4 +66,4 @@ Under stress, agents rationalize skipping the rules. Counter each with a named p
 - [ ] `description` states only the trigger (no workflow summary)
 - [ ] Body is under ~300 lines; long content is in referenced files
 - [ ] At least one of the three pressure-test patterns is present
-- [ ] `viko validate` passes with no `MALFORMED_HEADING` or `INVALID_FRONTMATTER`
+- [ ] `voka validate` passes with no `MALFORMED_HEADING` or `INVALID_FRONTMATTER`

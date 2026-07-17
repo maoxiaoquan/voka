@@ -54,4 +54,4 @@ A good clarification question offers options, not a blank.
 - [ ] Every design-changing ambiguity has a stated answer (or an explicit default)
 - [ ] No more than 3 questions were asked
 - [ ] The spec has zero unresolved `[NEEDS CLARIFICATION]` markers
-- [ ] `viko validate` passes
+- [ ] `voka validate` passes

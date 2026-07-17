@@ -1,18 +1,18 @@
 # Quick Start
 
-Get viko running in your project in two minutes.
+Get voka running in your project in two minutes.
 
 ## 1. Run init
 
 ```bash
 # In your project root
-node /path/to/viko/packages/cli/dist/index.js init
+node /path/to/voka/packages/cli/dist/index.js init
 ```
 
-This creates a `viko/` scaffold:
+This creates a `voka/` scaffold:
 
 ```
-viko/
+voka/
 ├── specs/project-overview/spec.md   # a seed spec to replace
 ├── sessions/main--setup.md          # a seed session
 └── changes/
@@ -21,10 +21,10 @@ viko/
 ## 2. Write a real spec
 
 ```bash
-viko new spec --id user-auth --title "User Authentication"
+voka new spec --id user-auth --title "User Authentication"
 ```
 
-Edit `viko/specs/user-auth/spec.md`. State requirements as observable behavior:
+Edit `voka/specs/user-auth/spec.md`. State requirements as observable behavior:
 
 ```markdown
 ## Requirements
@@ -41,7 +41,7 @@ Specs describe **what** and **why**, never **how**. No languages, frameworks, or
 ## 3. Validate
 
 ```bash
-viko validate --graph
+voka validate --graph
 ```
 
 This checks every artifact, builds the global dependency graph, and catches dangling references and cycles.
@@ -59,7 +59,7 @@ This checks every artifact, builds the global dependency graph, and catches dang
 
 ```bash
 # Generate built-in skills + workflows into the tools your team uses
-viko generate --tools claude,cursor,codex
+voka generate --tools claude,cursor,codex
 ```
 
 Now `.claude/skills/`, `.cursor/skills/`, `.codex/skills/` each contain identical, validated skills — and `.claude/commands/` has your workflow steps.
@@ -67,7 +67,7 @@ Now `.claude/skills/`, `.cursor/skills/`, `.codex/skills/` each contain identica
 ## 5. See what an agent sees
 
 ```bash
-viko status
+voka status
 ```
 
 This prints the one-page handoff the next agent reads. [See The Handoff →](./handoff)

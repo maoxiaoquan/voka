@@ -1,7 +1,7 @@
 {
-  "name": "@viko/adapters",
+  "name": "@voka/adapters",
   "version": "0.0.2",
-  "description": "Tool adapters that generate Viko artifacts into each AI tool's convention directory.",
+  "description": "Tool adapters that generate Voka artifacts into each AI tool's convention directory.",
   "type": "module",
   "license": "MIT",
   "main": "./dist/index.js",
@@ -22,7 +22,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@viko/core": "workspace:*",
+    "@voka/core": "workspace:*",
     "yaml": "^2.6.1"
   },
   "devDependencies": {

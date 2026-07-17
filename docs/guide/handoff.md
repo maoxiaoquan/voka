@@ -1,6 +1,6 @@
 # The Handoff
 
-This is viko's core idea in one page. If you read nothing else, read this.
+This is voka's core idea in one page. If you read nothing else, read this.
 
 ## The scenario
 
@@ -9,7 +9,7 @@ Alice was building **todo filtering** in Codex. She got pulled away mid-task —
 She switches to Claude Code. Instead of re-explaining the project, she runs one command:
 
 ```bash
-viko status
+voka status
 ```
 
 And Claude reads this:
@@ -39,7 +39,7 @@ Claude now knows: what the project is, what's done, what's next, and what's bloc
 
 ## Why this works
 
-The handoff is **generated**, not written. `viko status` reads the session file (where Alice recorded her progress) and the specs, and prints a summary. Alice didn't do any extra work — she just updated her session as she went, which she'd want to do anyway.
+The handoff is **generated**, not written. `voka status` reads the session file (where Alice recorded her progress) and the specs, and prints a summary. Alice didn't do any extra work — she just updated her session as she went, which she'd want to do anyway.
 
 Three things make it reliable:
 
@@ -57,11 +57,11 @@ This is why the session layer is separate from specs and skills. Specs describe 
 
 ## Try it yourself
 
-The `examples/todo-app` directory in the viko repo is this exact scenario, ready to run:
+The `examples/todo-app` directory in the voka repo is this exact scenario, ready to run:
 
 ```bash
-viko status --root examples/todo-app
-viko validate --root examples/todo-app --graph
+voka status --root examples/todo-app
+voka validate --root examples/todo-app --graph
 ```
 
 Read [Sessions](./sessions) for the full format, or [Quick Start](./quick-start) to begin your own.

@@ -35,7 +35,7 @@ importers:
 
   packages/adapters:
     dependencies:
-      '@viko/core':
+      '@voka/core':
         specifier: workspace:*
         version: link:../core
       yaml:
@@ -48,13 +48,13 @@ importers:
 
   packages/cli:
     dependencies:
-      '@viko/adapters':
+      '@voka/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@viko/core':
+      '@voka/core':
         specifier: workspace:*
         version: link:../core
-      '@viko/generator':
+      '@voka/generator':
         specifier: workspace:*
         version: link:../generator
       chalk:
@@ -86,10 +86,10 @@ importers:
 
   packages/generator:
     dependencies:
-      '@viko/adapters':
+      '@voka/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@viko/core':
+      '@voka/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

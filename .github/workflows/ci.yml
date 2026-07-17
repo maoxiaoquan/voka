@@ -47,9 +47,9 @@ jobs:
       - name: Test
         run: pnpm test
 
-  # 单独 job：用 viko 自己校验自己（dogfooding）
+  # 单独 job：用 voka 自己校验自己（dogfooding）
   dogfood:
-    name: Dogfood (viko validate)
+    name: Dogfood (voka validate)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,11 +71,11 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: viko validate (self-check)
-        # 用构建出的 cli 校验 viko 自己的 artifacts
+      - name: voka validate (self-check)
+        # 用构建出的 cli 校验 voka 自己的 artifacts
         # graph + json 输出便于 CI 失败时诊断
         run: node packages/cli/dist/index.js validate --root . --graph --json
 
-      - name: viko status (smoke test)
+      - name: voka status (smoke test)
         # 交接摘要能正常生成（不阻塞，仅冒烟）
         run: node packages/cli/dist/index.js status --root .

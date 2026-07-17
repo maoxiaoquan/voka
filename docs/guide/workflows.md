@@ -1,6 +1,6 @@
 # Workflows
 
-A workflow chains steps declaratively. `viko generate` turns each step into a slash command in every tool, so an agent can walk the flow with `/spec-driven-implement`.
+A workflow chains steps declaratively. `voka generate` turns each step into a slash command in every tool, so an agent can walk the flow with `/spec-driven-implement`.
 
 ## Format
 
@@ -11,7 +11,7 @@ name: spec-driven
 description: Use when starting a new feature, before any code.
 steps:
   - id: specify
-    uses-command: viko new spec
+    uses-command: voka new spec
     produces: [spec.md]
     handoffs: [clarify]
   - id: clarify
@@ -28,8 +28,8 @@ done-when:
 ## Step rules
 
 - Each step has an `id`, and at least one of `uses-skill`, `uses-command`, or `produces`.
-- `uses-skill` must reference an existing skill — `viko validate` checks this in the DAG.
-- `uses-command` references an external command (like `viko new spec`) — not validated, since it's not a viko artifact.
+- `uses-skill` must reference an existing skill — `voka validate` checks this in the DAG.
+- `uses-command` references an external command (like `voka new spec`) — not validated, since it's not a voka artifact.
 - `handoffs` names the next step(s).
 
 ## Built-in workflows
@@ -39,7 +39,7 @@ done-when:
 
 ## Generated commands
 
-`viko generate` writes one command per step into each tool's command directory:
+`voka generate` writes one command per step into each tool's command directory:
 
 ```
 .claude/commands/spec-driven-implement.md   # tells the agent to use the tdd skill

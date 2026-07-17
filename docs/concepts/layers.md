@@ -1,6 +1,6 @@
 # The Four Layers
 
-viko is built on four artifact kinds, each with a single responsibility. Together they cover what to build, how to behave, how to sequence, and where you are.
+voka is built on four artifact kinds, each with a single responsibility. Together they cover what to build, how to behave, how to sequence, and where you are.
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -36,4 +36,4 @@ Each layer answers a different question, and conflating them is what breaks cont
 
 ## One graph links them
 
-All four link into a single dependency graph that `viko validate` checks. [See the DAG →](./dag)
+All four link into a single dependency graph that `voka validate` checks. [See the DAG →](./dag)

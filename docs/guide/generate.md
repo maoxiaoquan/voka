@@ -1,18 +1,18 @@
 # Generate to Tools
 
-`viko generate` writes your skills and workflows into each AI tool's convention directory. This is what makes viko tool-agnostic: write once, run everywhere.
+`voka generate` writes your skills and workflows into each AI tool's convention directory. This is what makes voka tool-agnostic: write once, run everywhere.
 
 ## Basic usage
 
 ```bash
 # Generate into specific tools
-viko generate --tools claude,cursor,codex
+voka generate --tools claude,cursor,codex
 
 # Generate into every supported tool
-viko generate --tools all
+voka generate --tools all
 
 # Preview without writing
-viko generate --tools claude --dry-run
+voka generate --tools claude --dry-run
 ```
 
 ## What it writes
@@ -34,22 +34,22 @@ Claude Code, Cursor, Windsurf, Codex, Crush, Gemini CLI — and adding more is u
 The same skill generates identical content into every tool — only the root directory differs. `.claude/skills/tdd/SKILL.md` and `.cursor/skills/tdd/SKILL.md` are byte-identical. Your team gets the same rules regardless of tool.
 
 ::: tip Frontmatter is cleaned
-The generated `SKILL.md` keeps only `name` and `description`. viko's internal fields (`schema`, `applies-to`, `references`) are stripped — tools don't need them.
+The generated `SKILL.md` keeps only `name` and `description`. voka's internal fields (`schema`, `applies-to`, `references`) are stripped — tools don't need them.
 :::
 
 ## The manifest
 
-`viko generate` writes `viko/.manifest.json` recording every file it created. This powers two things:
+`voka generate` writes `voka/.manifest.json` recording every file it created. This powers two things:
 
 - **Idempotent updates** — re-running `generate` refreshes files cleanly
-- **Clean uninstall** — `viko uninstall` removes exactly what was generated, including now-empty directories
+- **Clean uninstall** — `voka uninstall` removes exactly what was generated, including now-empty directories
 
 ## Hooks (Claude Code)
 
 For Claude Code, you can also auto-inject the handoff on every session start:
 
 ```bash
-viko hook install --bin /path/to/viko
+voka hook install --bin /path/to/voka
 ```
 
-This adds a `SessionStart` hook that runs `viko status` and feeds the output into the agent's context. New sessions start already knowing the project. Reverse it with `viko hook uninstall`.
+This adds a `SessionStart` hook that runs `voka status` and feeds the output into the agent's context. New sessions start already knowing the project. Reverse it with `voka hook uninstall`.

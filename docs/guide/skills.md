@@ -44,16 +44,16 @@ Keep `skill.md` short. Put long examples and scripts in separate files and refer
 
 ## Pressure tests
 
-Every skill should ship `tests/pressure-<scenario>.md` — the exact failure mode it defends against, what compliance looks like, what failure looks like. `viko validate` warns when one is missing. See [Pressure Tests](../concepts/pressure-tests).
+Every skill should ship `tests/pressure-<scenario>.md` — the exact failure mode it defends against, what compliance looks like, what failure looks like. `voka validate` warns when one is missing. See [Pressure Tests](../concepts/pressure-tests).
 
 ## Built-in skills
 
-viko ships: `tdd`, `systematic-debugging`, `code-review`, `socratic-clarification`, `writing-skills`. Each follows this format and has a pressure test.
+voka ships: `tdd`, `systematic-debugging`, `code-review`, `socratic-clarification`, `writing-skills`. Each follows this format and has a pressure test.
 
 ## Adding your own
 
 ```bash
-viko new skill --id my-skill
+voka new skill --id my-skill
 ```
 
-Follow the `writing-skills` skill's guidance (it's self-describing). Then `viko validate` must pass with no warnings.
+Follow the `writing-skills` skill's guidance (it's self-describing). Then `voka validate` must pass with no warnings.

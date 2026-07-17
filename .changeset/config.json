@@ -3,7 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [["@viko/core", "@viko/adapters", "@viko/generator", "@viko/cli"]],
+  "linked": [["@voka/core", "@voka/adapters", "@voka/generator", "@voka/cli"]],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",

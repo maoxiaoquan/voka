@@ -5,7 +5,7 @@
  *   .claude/skills/<name>/SKILL.md
  *   .claude/skills/<name>/<referenced-files>
  *
- * frontmatter 只保留 name + description（Claude 不认 viko 的扩展字段）。
+ * frontmatter 只保留 name + description（Claude 不认 voka 的扩展字段）。
  * Cursor / Windsurf / Codex 等通过 derivedFrom 复用本 adapter，仅改 rootDir。
  */
 
@@ -101,8 +101,8 @@ function renderCommandBody(
   }
   lines.push('');
   lines.push('After completing this step:');
-  lines.push('1. Update the session file (`viko/sessions/...`) with progress + next step.');
-  lines.push('2. Run `viko validate` if you changed specs.');
+  lines.push('1. Update the session file (`voka/sessions/...`) with progress + next step.');
+  lines.push('2. Run `voka validate` if you changed specs.');
   lines.push('3. Hand off to the next workflow step.');
   return lines.join('\n');
 }

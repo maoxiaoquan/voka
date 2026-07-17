@@ -1,7 +1,7 @@
 /**
  * 各 artifact 的 frontmatter schema 定义（zod）。
  *
- * 这是 Viko 标准层（自定标准）的核心。每种 artifact 的字段约束在这里集中声明，
+ * 这是 Voka 标准层（自定标准）的核心。每种 artifact 的字段约束在这里集中声明，
  * validate-spec / validate-change / ... 复用这些 schema。
  *
  * 设计原则：
@@ -37,7 +37,12 @@ export const SpecFrontmatter = z.object({
   schema: schemaRef,
   id: kebabId,
   title: z.string().min(1),
-  status: z.enum(['proposed', 'accepted', 'deprecated']).default('proposed'),
+  // proposed(草拟) | accepted(已接受) | deprecated(废弃)
+  // | discovered(brownfield: 从现有代码反向发现，未经人确认)
+  // | converging(brownfield: 正在迁移代码以符合 spec)
+  status: z
+    .enum(['proposed', 'accepted', 'deprecated', 'discovered', 'converging'])
+    .default('proposed'),
   /** DAG 边：本 spec 依赖的其他 spec id */
   requires: z.array(kebabId).default([]),
   /** 本 spec 产出的 artifact 类型（api-contract / data-model 等） */

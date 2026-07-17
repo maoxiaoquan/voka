@@ -1,4 +1,4 @@
-# @viko/adapters
+# @voka/adapters
 
 ## 0.0.2
 
@@ -6,4 +6,4 @@
 
 - Initial public release preparation.
 - Updated dependencies
-  - @viko/core@0.0.2
+  - @voka/core@0.0.2

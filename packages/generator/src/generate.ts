@@ -5,7 +5,7 @@
  *   1. 用 core 加载并校验项目 artifact（skills/specs/...）
  *   2. 对每个 skill，调用每个 adapter 生成目标文件
  *   3. 写到项目对应工具目录（.claude/、.cursor/ 等）
- *   4. 写 manifest（viko/.manifest.json）记录装了什么，供未来增量更新/uninstall
+ *   4. 写 manifest（voka/.manifest.json）记录装了什么，供未来增量更新/uninstall
  *
  * 支持 --dry-run：只计算输出不写盘，供预览。
  */
@@ -15,12 +15,12 @@ import { resolve, dirname } from 'node:path';
 import {
   validateProject,
   type LoadedArtifact,
-} from '@viko/core';
+} from '@voka/core';
 import {
   type GenerateOutput,
   type ToolAdapter,
   resolveTools,
-} from '@viko/adapters';
+} from '@voka/adapters';
 
 export interface GenerateOptions {
   /** 项目根 */
@@ -51,7 +51,7 @@ export interface GenerateResult {
   dryRun: boolean;
 }
 
-export const MANIFEST_PATH = 'viko/.manifest.json';
+export const MANIFEST_PATH = 'voka/.manifest.json';
 
 export async function generate(opts: GenerateOptions): Promise<GenerateResult> {
   const root = resolve(opts.rootDir);
@@ -133,7 +133,7 @@ async function loadAssets(
   artifact: LoadedArtifact,
 ): Promise<Record<string, string> | undefined> {
   if (artifact.kind !== 'skill') return undefined;
-  // skill 路径形如 viko/skills/tdd/skill.md，目录是 viko/skills/tdd/
+  // skill 路径形如 voka/skills/tdd/skill.md，目录是 voka/skills/tdd/
   const dir = artifact.relativePath.replace(/\/skill\.md$/, '');
   if (!dir) return undefined;
 

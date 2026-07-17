@@ -1,4 +1,4 @@
-# @viko/core
+# @voka/core
 
 ## 0.0.2
 

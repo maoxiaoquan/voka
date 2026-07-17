@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress';
 
 export default defineConfig({
-  title: 'viko',
+  title: 'voka',
   description: 'Contracts, workflows, and skills for any AI coding agent.',
   lang: 'en-US',
   lastUpdated: true,
@@ -10,14 +10,14 @@ export default defineConfig({
   head: [['meta', { name: 'theme-color', content: '#3aa676' }]],
 
   themeConfig: {
-    siteTitle: 'viko',
+    siteTitle: 'voka',
     outline: { level: [2, 3], label: 'On this page' },
 
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Concepts', link: '/concepts/layers' },
       { text: 'Reference', link: '/reference/commands' },
-      { text: 'GitHub', link: 'https://github.com/maoxiaoquan/viko' },
+      { text: 'GitHub', link: 'https://github.com/maoxiaoquan/voka' },
     ],
 
     sidebar: {
@@ -31,7 +31,7 @@ export default defineConfig({
           ],
         },
         {
-          text: 'Working with viko',
+          text: 'Working with voka',
           items: [
             { text: 'Specs', link: '/guide/specs' },
             { text: 'Skills', link: '/guide/skills' },
@@ -63,11 +63,11 @@ export default defineConfig({
       ],
     },
 
-    socialLinks: [{ icon: 'github', link: 'https://github.com/maoxiaoquan/viko' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/maoxiaoquan/voka' }],
 
     footer: {
       message: 'Released under the MIT License.',
-      copyright: 'Copyright © 2026 Viko Contributors',
+      copyright: 'Copyright © 2026 Voka Contributors',
     },
 
     search: { provider: 'local' },

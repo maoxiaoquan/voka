@@ -3,7 +3,7 @@
  * 文件读成 RawArtifact（未经 schema 校验）。
  *
  * 约定的目录布局（项目根下）：
- *   viko/
+ *   voka/
  *     specs/<domain>/spec.md        -> kind: spec
  *     changes/<change>/change.md    -> kind: change
  *     skills/<name>/skill.md        -> kind: skill
@@ -31,7 +31,7 @@ const FILENAME_TO_KIND: Record<string, ArtifactKind> = {
 export interface LoadOptions {
   /** 项目根（绝对路径） */
   rootDir: string;
-  /** artifact 根目录名，默认 'viko' */
+  /** artifact 根目录名，默认 'voka' */
   artifactRoot?: string;
 }
 
@@ -41,7 +41,7 @@ export interface LoadResult {
   failures: Array<{ relativePath: string; error: string }>;
 }
 
-const DEFAULT_ROOT = 'viko';
+const DEFAULT_ROOT = 'voka';
 
 export async function loadArtifacts(opts: LoadOptions): Promise<LoadResult> {
   const root = opts.rootDir;
@@ -95,7 +95,7 @@ export async function loadArtifacts(opts: LoadOptions): Promise<LoadResult> {
 /** 判断 artifact kind：spec/change/skill/workflow 按约定文件名；session 按 sessions/ 目录 */
 function kindFromFile(relativePath: string, filename: string): ArtifactKind | undefined {
   // session：sessions/ 目录下的任意 .md（文件名是 <branch>--<author>.md）
-  if (relativePath.startsWith('viko/sessions/') && filename.toLowerCase().endsWith('.md')) {
+  if (relativePath.startsWith('voka/sessions/') && filename.toLowerCase().endsWith('.md')) {
     return 'session';
   }
   const lower = filename.toLowerCase();

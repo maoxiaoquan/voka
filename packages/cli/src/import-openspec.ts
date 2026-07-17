@@ -1,19 +1,19 @@
 /**
- * viko import openspec —— 单向转换器。
+ * voka import openspec —— 单向转换器。
  *
- * 读取一个 OpenSpec 项目（含 openspec/specs/ 和 openspec/changes/），转换成 viko 的
- * viko/specs/ 和 viko/changes/ 格式。不保证无损——转换报告会标注无法映射的字段。
+ * 读取一个 OpenSpec 项目（含 openspec/specs/ 和 openspec/changes/），转换成 voka 的
+ * voka/specs/ 和 voka/changes/ 格式。不保证无损——转换报告会标注无法映射的字段。
  *
- * OpenSpec vs viko 格式差异：
+ * OpenSpec vs voka 格式差异：
  *   - OpenSpec spec：frontmatter 极少（甚至无），正文 `### Requirement:` / `#### Scenario:`
- *   - viko spec：frontmatter 必填 (schema/id/title/...)，正文 `#### REQ-N` / `#### Scenario:`
+ *   - voka spec：frontmatter 必填 (schema/id/title/...)，正文 `#### REQ-N` / `#### Scenario:`
  *   - OpenSpec change delta：`## ADDED Requirements` 等
- *   - viko change delta：`## ADDED` 等（结构一致，section 名略简化）
+ *   - voka change delta：`## ADDED` 等（结构一致，section 名略简化）
  *
  * 映射策略：
  *   - spec id = 目录名（OpenSpec 用目录组织 domain）
  *   - title = 第一个 `# ` 标题，否则用 id
- *   - requirement 标题保持原样（OpenSpec 的 `### Requirement: X` → viko 也接受，但标注建议改为 `#### REQ-N`）
+ *   - requirement 标题保持原样（OpenSpec 的 `### Requirement: X` → voka 也接受，但标注建议改为 `#### REQ-N`）
  */
 
 import { readFile, mkdir, writeFile, readdir, stat } from 'node:fs/promises';
@@ -23,7 +23,7 @@ import chalk from 'chalk';
 export interface ImportOptions {
   /** OpenSpec 项目根（含 openspec/ 目录） */
   sourceDir: string;
-  /** viko 输出根 */
+  /** voka 输出根 */
   targetRoot: string;
 }
 
@@ -46,7 +46,7 @@ export async function importOpenSpec(opts: ImportOptions): Promise<ImportReport>
   // specs
   await forEachDomainSpec(specsDir, async (domainName, content) => {
     const converted = convertSpec(domainName, content, report);
-    const outPath = resolve(opts.targetRoot, 'viko', 'specs', domainName, 'spec.md');
+    const outPath = resolve(opts.targetRoot, 'voka', 'specs', domainName, 'spec.md');
     await mkdir(dirname(outPath), { recursive: true });
     await writeFile(outPath, converted);
     report.specsImported.push(domainName);
@@ -55,7 +55,7 @@ export async function importOpenSpec(opts: ImportOptions): Promise<ImportReport>
   // changes
   await forEachDomainSpec(changesDir, async (changeName, content) => {
     const converted = convertChange(changeName, content, report);
-    const outPath = resolve(opts.targetRoot, 'viko', 'changes', changeName, 'change.md');
+    const outPath = resolve(opts.targetRoot, 'voka', 'changes', changeName, 'change.md');
     await mkdir(dirname(outPath), { recursive: true });
     await writeFile(outPath, converted);
     report.changesImported.push(changeName);
@@ -105,7 +105,7 @@ async function forEachDomainSpec(
   }
 }
 
-/** 把 OpenSpec spec 转成 viko spec */
+/** 把 OpenSpec spec 转成 voka spec */
 function convertSpec(id: string, content: string, report: ImportReport): string {
   const parsed = splitFrontmatter(content);
   const body = parsed.body;
@@ -114,11 +114,11 @@ function convertSpec(id: string, content: string, report: ImportReport): string 
   // OpenSpec 没有 requires/produces 等字段 —— 标注为信息丢失但可补
   if (Object.keys(parsed.frontmatter).length > 0) {
     report.warnings.push(
-      `spec "${id}": OpenSpec frontmatter fields dropped (viko uses different schema)`,
+      `spec "${id}": OpenSpec frontmatter fields dropped (voka uses different schema)`,
     );
   }
 
-  // OpenSpec 用 `### Requirement:`（无外层 section）；viko 要求 `## Requirements` section。
+  // OpenSpec 用 `### Requirement:`（无外层 section）；voka 要求 `## Requirements` section。
   // 转换器负责适配：若正文没有 ## Requirements 但有 ### Requirement:，注入一个 section。
   const adaptedBody = adaptRequirementsSection(body);
   if (adaptedBody !== body) {
@@ -145,7 +145,7 @@ ${adaptedBody.trim()}
 
 /**
  * 若正文有 `### Requirement:` 但没有 `## Requirements` section，
- * 在第一个 requirement 前插入 `## Requirements` 标题，让转换结果通过 viko 校验。
+ * 在第一个 requirement 前插入 `## Requirements` 标题，让转换结果通过 voka 校验。
  */
 function adaptRequirementsSection(body: string): string {
   if (/^##\s+Requirements\b/mi.test(body)) return body; // 已有
@@ -155,7 +155,7 @@ function adaptRequirementsSection(body: string): string {
   return body.replace(reqRe, '## Requirements\n\n### Requirement:');
 }
 
-/** 把 OpenSpec change/delta 转成 viko change */
+/** 把 OpenSpec change/delta 转成 voka change */
 function convertChange(id: string, content: string, report: ImportReport): string {
   const parsed = splitFrontmatter(content);
   const body = parsed.body;
@@ -210,6 +210,6 @@ export function renderImportReport(report: ImportReport): string {
     for (const w of report.warnings) lines.push(chalk.gray(`  - ${w}`));
   }
   lines.push('');
-  lines.push(chalk.cyan('Next: run `viko validate` to check the imported artifacts.'));
+  lines.push(chalk.cyan('Next: run `voka validate` to check the imported artifacts.'));
   return lines.join('\n');
 }

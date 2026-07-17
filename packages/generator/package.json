@@ -1,7 +1,7 @@
 {
-  "name": "@viko/generator",
+  "name": "@voka/generator",
   "version": "0.0.2",
-  "description": "Generate Viko artifacts into each AI tool's directory, with manifest tracking.",
+  "description": "Generate Voka artifacts into each AI tool's directory, with manifest tracking.",
   "type": "module",
   "license": "MIT",
   "main": "./dist/index.js",
@@ -22,8 +22,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@viko/adapters": "workspace:*",
-    "@viko/core": "workspace:*"
+    "@voka/adapters": "workspace:*",
+    "@voka/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.10.1"

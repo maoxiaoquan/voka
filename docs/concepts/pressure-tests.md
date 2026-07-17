@@ -42,13 +42,13 @@ A skill with these is a tested contract. A skill without them is a wish.
 
 ## Validation
 
-`viko validate` warns when a skill has no `tests/pressure-*.md`:
+`voka validate` warns when a skill has no `tests/pressure-*.md`:
 
 ```
 ⚠ MISSING_PRESSURE_TEST  skill "my-skill" has no tests/ directory
 ```
 
-It's a warning, not an error — pressure tests are encouraged, not mandatory. But every built-in viko skill ships one.
+It's a warning, not an error — pressure tests are encouraged, not mandatory. But every built-in voka skill ships one.
 
 ## From contract to eval
 

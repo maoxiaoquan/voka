@@ -62,4 +62,4 @@ Repeat. One test at a time. Never batch.
 ## Done When
 - [ ] Every new behavior has a test that was red before green
 - [ ] You can name, for each test, the behavior it locks
-- [ ] `viko validate` passes
+- [ ] `voka validate` passes

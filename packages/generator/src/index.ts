@@ -1,5 +1,5 @@
 /**
- * @viko/generator —— 把 viko artifact 生成到各 AI 工具目录。
+ * @voka/generator —— 把 voka artifact 生成到各 AI 工具目录。
  */
 
 export {

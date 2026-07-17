@@ -4,16 +4,16 @@ Every command accepts `--json` for programmatic / agent use.
 
 | Command | Description |
 |---|---|
-| `viko init` | Create the `viko/` scaffold |
-| `viko new <kind>` | Scaffold an artifact (`spec` \| `session` \| `change` \| `skill`) |
-| `viko validate` | Validate all artifacts + build DAG + check cycles & dangling refs |
-| `viko list` | List artifacts, optionally filtered by `--kind` |
-| `viko graph` | Print the dependency graph (`--format dot` \| `json`) |
-| `viko status` | One-page handoff summary for the next agent |
-| `viko generate` | Write skills/workflows into each tool's directory |
-| `viko uninstall` | Reverse of `generate` (manifest-driven) |
-| `viko hook install` | Auto-inject `viko status` on Claude Code session start |
-| `viko import openspec <dir>` | Convert an OpenSpec project to viko |
+| `voka init` | Create the `voka/` scaffold |
+| `voka new <kind>` | Scaffold an artifact (`spec` \| `session` \| `change` \| `skill`) |
+| `voka validate` | Validate all artifacts + build DAG + check cycles & dangling refs |
+| `voka list` | List artifacts, optionally filtered by `--kind` |
+| `voka graph` | Print the dependency graph (`--format dot` \| `json`) |
+| `voka status` | One-page handoff summary for the next agent |
+| `voka generate` | Write skills/workflows into each tool's directory |
+| `voka uninstall` | Reverse of `generate` (manifest-driven) |
+| `voka hook install` | Auto-inject `voka status` on Claude Code session start |
+| `voka import openspec <dir>` | Convert an OpenSpec project to voka |
 
 ## Common flags
 

@@ -1,6 +1,6 @@
 # The Dependency Graph
 
-Every viko artifact can reference others. viko collects all those references into one global directed graph and validates it. This is viko's core differentiator — no other tool checks cross-references across all its artifact kinds.
+Every voka artifact can reference others. voka collects all those references into one global directed graph and validates it. This is voka's core differentiator — no other tool checks cross-references across all its artifact kinds.
 
 ## What becomes an edge
 
@@ -14,7 +14,7 @@ Every viko artifact can reference others. viko collects all those references int
 
 ## What validation catches
 
-`viko validate --graph` reports:
+`voka validate --graph` reports:
 
 - **DANGLING_REF** — a reference points to an artifact that doesn't exist (e.g. a spec requires `sesion` — a typo for `session`)
 - **CYCLE** — specs form a circular dependency (A requires B requires A)
@@ -28,18 +28,18 @@ Without it, references rot silently. A spec says it needs `auth`, someone rename
 ## Seeing the graph
 
 ```bash
-viko graph                    # Graphviz DOT format
-viko graph --format json      # machine-readable
-viko validate --graph         # validation + summary
+voka graph                    # Graphviz DOT format
+voka graph --format json      # machine-readable
+voka validate --graph         # validation + summary
 ```
 
-The DOT output renders in any Graphviz viewer. For viko's own artifacts it looks like:
+The DOT output renders in any Graphviz viewer. For voka's own artifacts it looks like:
 
 ```dot
-"viko" -> "tdd" [label="skill.applies-to"];
+"voka" -> "tdd" [label="skill.applies-to"];
 "spec-driven" -> "tdd" [label="workflow.uses-skill"];
 ```
 
 ## Try breaking it
 
-Create two specs that require each other. Run `viko validate`. Watch it report the cycle and exit non-zero. That's the graph doing its job.
+Create two specs that require each other. Run `voka validate`. Watch it report the cycle and exit non-zero. That's the graph doing its job.

@@ -1,5 +1,5 @@
 /**
- * @viko/core —— 统一的大脑。
+ * @voka/core —— 统一的大脑。
  *
  * 把 load → validate → buildGraph 串成一个顶层 validateProject，
  * 供 CLI 和未来 generator 调用。

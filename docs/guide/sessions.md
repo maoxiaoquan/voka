@@ -1,6 +1,6 @@
 # Sessions
 
-A session is the **resumable development state** for one line of work. It's what makes viko work across tools and sessions. [The Handoff](./handoff) explains why; this page covers the format.
+A session is the **resumable development state** for one line of work. It's what makes voka work across tools and sessions. [The Handoff](./handoff) explains why; this page covers the format.
 
 ## Format
 
@@ -55,11 +55,11 @@ The session is the single source of "where are we." If it's stale, the handoff i
 ## Creating one
 
 ```bash
-viko new session --id feature-filter --author alice --target-spec todos
+voka new session --id feature-filter --author alice --target-spec todos
 ```
 
 The scaffold fills in the structure. Edit the frontmatter and body as you go.
 
 ## What status reads
 
-`viko status` pulls `current-tasks`, `completed-tasks`, `next-steps`, `open-questions`, `last-agent`, and `updated-at` straight from the frontmatter. Keep them accurate and the handoff writes itself.
+`voka status` pulls `current-tasks`, `completed-tasks`, `next-steps`, `open-questions`, `last-agent`, and `updated-at` straight from the frontmatter. Keep them accurate and the handoff writes itself.

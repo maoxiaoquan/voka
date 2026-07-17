@@ -41,14 +41,14 @@ Why this exists.
 To propose a modification, create a change:
 
 ```bash
-viko new change --id add-mfa --target-spec user-auth
+voka new change --id add-mfa --target-spec user-auth
 ```
 
 A change uses delta sections — `## ADDED`, `## MODIFIED` (full updated content), `## REMOVED` (with Reason + Migration). This keeps the main spec clean while proposals are in flight.
 
 ## Validation
 
-`viko validate` checks:
+`voka validate` checks:
 - Frontmatter is well-formed
 - `#### REQ-N` heading level is correct
 - `requires` and `applies-skills` reference existing artifacts (DAG)

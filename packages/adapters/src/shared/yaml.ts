@@ -4,8 +4,8 @@
  * Claude / Cursor / Windsurf / Codex 等工具都吃 `SKILL.md` + YAML frontmatter，
  * 只是根目录不同。这里集中产出标准 frontmatter，各 adapter 复用。
  *
- * 注意：只保留各工具通用的字段（name + description），去掉 viko 自有的扩展字段
- * （applies-to / references / schema）——那些是 viko 内部 DAG 用的，工具不需要也不认识。
+ * 注意：只保留各工具通用的字段（name + description），去掉 voka 自有的扩展字段
+ * （applies-to / references / schema）——那些是 voka 内部 DAG 用的，工具不需要也不认识。
  */
 
 import { stringify as stringifyYaml } from 'yaml';
@@ -18,7 +18,7 @@ export interface SkillToolFrontmatter {
 
 /** 输出工具能识别的 SKILL.md frontmatter（仅 name + description） */
 export function emitSkillFrontmatter(fm: SkillToolFrontmatter): string {
-  // 只保留 name + description，剔除 viko 内部字段，保证工具兼容
+  // 只保留 name + description，剔除 voka 内部字段，保证工具兼容
   const clean: SkillToolFrontmatter = {
     name: fm.name,
     description: fm.description,

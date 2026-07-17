@@ -1,11 +1,11 @@
 {
-  "name": "@viko/cli",
+  "name": "@voka/cli",
   "version": "0.0.2",
-  "description": "CLI for Viko: validate specs, inspect DAG, get handoff status — for any AI coding agent.",
+  "description": "CLI for Voka: validate specs, inspect DAG, get handoff status — for any AI coding agent.",
   "type": "module",
   "license": "MIT",
   "bin": {
-    "viko": "./dist/index.js"
+    "voka": "./dist/index.js"
   },
   "main": "./dist/index.js",
   "files": [
@@ -29,9 +29,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@viko/adapters": "workspace:*",
-    "@viko/core": "workspace:*",
-    "@viko/generator": "workspace:*",
+    "@voka/adapters": "workspace:*",
+    "@voka/core": "workspace:*",
+    "@voka/generator": "workspace:*",
     "chalk": "^5.3.0",
     "commander": "^12.1.0"
   },

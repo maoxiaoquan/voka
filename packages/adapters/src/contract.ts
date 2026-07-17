@@ -1,13 +1,13 @@
 /**
  * ToolAdapter 接口 —— 跨平台能力的契约源头。
  *
- * 一个 adapter 负责：给定一个已加载的 viko artifact，返回该工具约定目录下要写出的物理文件。
+ * 一个 adapter 负责：给定一个已加载的 voka artifact，返回该工具约定目录下要写出的物理文件。
  * 同一份 skill，经不同 adapter 生成到各自目录（.claude/skills/、.cursor/skills/ 等）。
  *
  * 设计目标：90% 的新工具靠 5 行配置（derivedFrom）即可支持，只有语法 flavor 不同的工具才需写代码。
  */
 
-/** viko 能生成到工具的 artifact 种类 */
+/** voka 能生成到工具的 artifact 种类 */
 export type GeneratableKind = 'skill' | 'command';
 
 /** 工具识别的 frontmatter / 文件语法 */

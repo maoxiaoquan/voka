@@ -11,7 +11,7 @@ import type {
   LoadedArtifact,
   ValidationError,
   ValidationWarning,
-} from '@viko/core';
+} from '@voka/core';
 
 /** validate 命令的结构化结果（--json 输出这个） */
 export interface ValidateJsonResult {
@@ -83,7 +83,7 @@ export function renderValidateHuman(
 
 /** graph 命令的 DOT 输出（Graphviz 可渲染） */
 export function renderGraphDot(graph: DependencyGraph): string {
-  const lines = ['digraph viko {', '  rankdir=LR;'];
+  const lines = ['digraph voka {', '  rankdir=LR;'];
   for (const [id, kind] of graph.nodes) {
     lines.push(`  "${id}" [shape=box, label="${id}\\n(${kind})"];`);
   }

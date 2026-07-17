@@ -1,7 +1,7 @@
 /**
  * 全局依赖图（DAG）构建 + 环检测 + 悬空引用校验。
  *
- * 这是 Viko 的核心护城河：把三类（含 session 四类）artifact 的跨引用合并成
+ * 这是 Voka 的核心护城河：把三类（含 session 四类）artifact 的跨引用合并成
  * 一张全局图，统一做完整性校验。边来自：
  *   - spec.requires              (spec -> spec)
  *   - change.target-spec         (change -> spec)
@@ -161,7 +161,7 @@ export function buildGraph(artifacts: LoadedArtifact[]): BuildGraphResult {
             errors.push(dangling(a, usesSkill, 'workflow.uses-skill'));
           }
         }
-        // uses-command 引用的是外部命令（如 "viko new spec"），不进 DAG 校验
+        // uses-command 引用的是外部命令（如 "voka new spec"），不进 DAG 校验
       }
     }
   }

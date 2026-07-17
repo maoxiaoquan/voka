@@ -14,7 +14,7 @@ const yourTool = derivedFrom(claudeAdapter, {
 });
 ```
 
-That's it. `viko generate --tools your-tool` now writes skills and commands into `.your-tool/skills/` and `.your-tool/commands/`.
+That's it. `voka generate --tools your-tool` now writes skills and commands into `.your-tool/skills/` and `.your-tool/commands/`.
 
 ## When you need more
 
@@ -39,7 +39,7 @@ interface ToolAdapter {
 
 1. Add the adapter (or the `derivedFrom` line)
 2. Add the tool to any dry-run / snapshot test
-3. `viko generate --tools your-tool --dry-run` should list the expected files
-4. Open a PR — see [CONTRIBUTING](https://github.com/maoxiaoquan/viko/blob/main/CONTRIBUTING.md)
+3. `voka generate --tools your-tool --dry-run` should list the expected files
+4. Open a PR — see [CONTRIBUTING](https://github.com/maoxiaoquan/voka/blob/main/CONTRIBUTING.md)
 
-Each new tool is a great first issue. The bar is low on purpose — viko should work with every tool, and the architecture is designed so that adding one stays cheap.
+Each new tool is a great first issue. The bar is low on purpose — voka should work with every tool, and the architecture is designed so that adding one stays cheap.

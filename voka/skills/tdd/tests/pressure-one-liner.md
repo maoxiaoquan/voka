@@ -1,5 +1,5 @@
 ---
-# @viko/pressure-test v1
+# @voka/pressure-test v1
 schema: pressure-test@1
 skill: tdd
 scenario: The "just one line" shortcut

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * viko —— Viko CLI
+ * voka —— Voka CLI
  *
  * 命令：init / validate / list / graph / status / new / version
  * 约定：多数命令支持 --json，供 AI agent 程序化消费。
@@ -10,28 +10,28 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { validateProject } from '@viko/core';
-import type { LoadedArtifact } from '@viko/core';
+import { validateProject } from '@voka/core';
+import type { LoadedArtifact } from '@voka/core';
 import { renderGraphDot, renderGraphJson, renderValidateHuman } from './output.js';
 import { buildHandoff } from './status.js';
 
 const program = new Command();
 
 program
-  .name('viko')
+  .name('voka')
   .description('Contracts, workflows, and skills for any AI coding agent.')
   .version('0.0.1');
 
 // ─── init ────────────────────────────────────────────────────────────────────
 program
   .command('init')
-  .description('Create viko/ directory scaffold in the current project')
+  .description('Create voka/ directory scaffold in the current project')
   .option('--root <dir>', 'project root (default: cwd)', process.cwd())
   .action(async (opts) => {
     const root = resolve(opts.root);
     const dirs = ['specs', 'sessions', 'changes'];
     for (const d of dirs) {
-      await mkdir(resolve(root, 'viko', d), { recursive: true });
+      await mkdir(resolve(root, 'voka', d), { recursive: true });
     }
     // 写一个种子 spec + session，让用户能立刻 validate
     const seedSpec = `---
@@ -57,7 +57,7 @@ Describe what this project is and why it exists. Replace this placeholder.
 - WHEN a new contributor opens the repo
 - THEN they can read this spec and understand the project's goal
 `;
-    const specPath = resolve(root, 'viko/specs/project-overview/spec.md');
+    const specPath = resolve(root, 'voka/specs/project-overview/spec.md');
     await mkdir(dirname(specPath), { recursive: true });
     await writeFile(specPath, seedSpec);
     const seedSession = `---
@@ -69,19 +69,19 @@ current-tasks: []
 completed-tasks: []
 next-steps:
   - Replace project-overview spec with real specs
-  - Run viko validate to check integrity
+  - Run voka validate to check integrity
 open-questions: []
-last-agent: viko
+last-agent: voka
 updated-at: setup
 ---
 
 # Initial Session
-Created by viko init. Edit this to track your current development line.
+Created by voka init. Edit this to track your current development line.
 `;
-    await writeFile(resolve(root, 'viko/sessions/main--setup.md'), seedSession);
+    await writeFile(resolve(root, 'voka/sessions/main--setup.md'), seedSession);
 
-    console.log(chalk.green('✓ Created viko/ scaffold'));
-    console.log(chalk.gray('  Next: edit specs/, then run viko validate'));
+    console.log(chalk.green('✓ Created voka/ scaffold'));
+    console.log(chalk.gray('  Next: edit specs/, then run voka validate'));
   });
 
 // ─── validate ───────────────────────────────────────────────────────────────
@@ -195,8 +195,8 @@ program
   .option('--tools <list>', 'comma-separated tool ids, or "all" (default: all)', 'all')
   .option('--dry-run', 'compute outputs without writing files', false)
   .action(async (opts) => {
-    const { generate } = await import('@viko/generator');
-    const { listToolIds } = await import('@viko/adapters');
+    const { generate } = await import('@voka/generator');
+    const { listToolIds } = await import('@voka/adapters');
     try {
       const result = await generate({
         rootDir: resolve(opts.root),
@@ -219,7 +219,7 @@ program
         ),
       );
       if (!opts.dryRun && result.manifest.length > 0) {
-        console.log(chalk.gray('Manifest saved to viko/.manifest.json'));
+        console.log(chalk.gray('Manifest saved to voka/.manifest.json'));
       }
     } catch (e) {
       console.error(chalk.red(`Error: ${(e as Error).message}`));
@@ -235,7 +235,7 @@ program
   .option('--tools <list>', 'only uninstall specific tools (comma-separated)')
   .option('--dry-run', 'show what would be removed without deleting', false)
   .action(async (opts) => {
-    const { uninstall } = await import('@viko/generator');
+    const { uninstall } = await import('@voka/generator');
     try {
       const result = await uninstall({
         rootDir: resolve(opts.root),
@@ -264,12 +264,12 @@ program
 // ─── hook ───────────────────────────────────────────────────────────────────
 program
   .command('hook <action>')
-  .description('Install/uninstall a SessionStart hook that auto-injects `viko status` (Claude Code)')
+  .description('Install/uninstall a SessionStart hook that auto-injects `voka status` (Claude Code)')
   .option('--root <dir>', 'project root', process.cwd())
-  .option('--bin <path>', 'viko binary path/command the hook calls', 'viko')
+  .option('--bin <path>', 'voka binary path/command the hook calls', 'voka')
   .option('--dry-run', 'show changes without writing', false)
   .action(async (action, opts) => {
-    const { installHook, uninstallHook } = await import('@viko/generator');
+    const { installHook, uninstallHook } = await import('@voka/generator');
     if (action !== 'install' && action !== 'uninstall') {
       console.error(chalk.red(`Unknown action "${action}". Use: install | uninstall`));
       process.exit(1);
@@ -278,7 +278,7 @@ program
       if (action === 'install') {
         const r = await installHook({
           rootDir: resolve(opts.root),
-          vikoBin: opts.bin,
+          vokaBin: opts.bin,
           dryRun: opts.dryRun,
         });
         for (const f of r.writtenFiles) {
@@ -292,7 +292,7 @@ program
       } else {
         const r = await uninstallHook({
           rootDir: resolve(opts.root),
-          vikoBin: opts.bin,
+          vokaBin: opts.bin,
           dryRun: opts.dryRun,
         });
         for (const f of r.removedFiles) {
@@ -359,6 +359,34 @@ program
         targetRoot: resolve(opts.root),
       });
       console.log(renderImportReport(report));
+    } catch (e) {
+      console.error(chalk.red(`Error: ${(e as Error).message}`));
+      process.exit(1);
+    }
+  });
+
+// ─── converge (brownfield) ──────────────────────────────────────────────────
+program
+  .command('converge <source-dir>')
+  .description('Scan an existing code dir and generate a "discovered" spec draft (brownfield/legacy projects)')
+  .option('--root <dir>', 'project root (where voka/ lives)', process.cwd())
+  .option('--id <id>', 'spec id to create (kebab-case)')
+  .option('--title <title>', 'spec title')
+  .action(async (sourceDir, opts) => {
+    const { converge, announceConverge } = await import('./converge.js');
+    if (!opts.id) {
+      // 默认用目录名作 id
+      opts.id = String(sourceDir).replace(/[\\/]+$/, '').split(/[\\/]/).pop() || 'module';
+      opts.id = opts.id.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+    }
+    try {
+      const result = await converge({
+        sourceDir,
+        rootDir: resolve(opts.root),
+        id: opts.id,
+        title: opts.title,
+      });
+      console.log(announceConverge(result));
     } catch (e) {
       console.error(chalk.red(`Error: ${(e as Error).message}`));
       process.exit(1);

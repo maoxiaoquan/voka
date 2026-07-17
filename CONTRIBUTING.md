@@ -1,12 +1,12 @@
-# Contributing to viko
+# Contributing to voka
 
-Thanks for considering a contribution! viko is small and modular on purpose — most additions are one file.
+Thanks for considering a contribution! voka is small and modular on purpose — most additions are one file.
 
 ## Quick ways to contribute
 
 - **Add a tool adapter** — if your AI tool isn't supported, it's usually 5 lines (see below).
-- **Add a skill** — `viko new skill --id <name>`, follow the format, add a pressure test.
-- **Add a workflow** — declare steps; `viko generate` turns them into slash commands.
+- **Add a skill** — `voka new skill --id <name>`, follow the format, add a pressure test.
+- **Add a workflow** — declare steps; `voka generate` turns them into slash commands.
 - **Report a bug / suggest a feature** — open an issue.
 
 ## Setup
@@ -38,25 +38,25 @@ Add the tool id to the dry-run test to confirm skills generate correctly into it
 
 ## Adding a skill
 
-1. `viko new skill --id <name>`
-2. Edit `viko/skills/<name>/skill.md`:
+1. `voka new skill --id <name>`
+2. Edit `voka/skills/<name>/skill.md`:
    - `description` states **when** (never what) — see the `writing-skills` skill
    - Add an Iron Law, a rationalization table, red flags
 3. Add `tests/pressure-<scenario>.md` — the failure mode this skill defends against
-4. `viko validate` must pass with no warnings
+4. `voka validate` must pass with no warnings
 
 ## Adding a workflow
 
-1. Create `viko/workflows/<name>/workflow.md`
+1. Create `voka/workflows/<name>/workflow.md`
 2. Declare `steps` (each with `uses-skill` / `uses-command` / `produces` and `handoffs`)
-3. Any `uses-skill` must reference an existing skill — `viko validate` checks this in the DAG
+3. Any `uses-skill` must reference an existing skill — `voka validate` checks this in the DAG
 
 ## Before you open a PR
 
 - [ ] `pnpm test` passes
 - [ ] `pnpm typecheck` passes
 - [ ] `pnpm build` succeeds for all packages
-- [ ] If you touched specs/skills: `viko validate --graph` is clean (no errors, minimal warnings)
+- [ ] If you touched specs/skills: `voka validate --graph` is clean (no errors, minimal warnings)
 
 ## Style
 

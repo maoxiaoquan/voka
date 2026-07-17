@@ -1,7 +1,7 @@
 /**
- * @viko/adapters —— 跨平台适配器。
+ * @voka/adapters —— 跨平台适配器。
  *
- * 给定 viko artifact，生成各 AI 工具约定目录下的文件。
+ * 给定 voka artifact，生成各 AI 工具约定目录下的文件。
  */
 
 export * from './contract.js';

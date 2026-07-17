@@ -1,7 +1,7 @@
 /**
  * Uninstall —— 按 manifest 反向清理生成的文件。
  *
- * 读 viko/.manifest.json，删除其中记录的所有路径，并清理因此变空的目录。
+ * 读 voka/.manifest.json，删除其中记录的所有路径，并清理因此变空的目录。
  * 删除后清空/删除 manifest 自身。幂等：多次调用安全，manifest 不存在则无操作。
  *
  * 支持 --dry-run：只报告将删除什么，不实际删。

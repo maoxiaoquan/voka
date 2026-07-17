@@ -1,8 +1,8 @@
 {
-  "name": "viko-docs",
+  "name": "voka-docs",
   "version": "0.0.0",
   "private": true,
-  "description": "Viko documentation site (VitePress)",
+  "description": "Voka documentation site (VitePress)",
   "type": "module",
   "scripts": {
     "dev": "vitepress dev",

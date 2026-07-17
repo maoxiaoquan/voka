@@ -1,7 +1,7 @@
 /**
  * YAML frontmatter 解析。
  *
- * Viko 的 artifact 统一形态：
+ * Voka 的 artifact 统一形态：
  *   ---
  *   <yaml frontmatter>
  *   ---

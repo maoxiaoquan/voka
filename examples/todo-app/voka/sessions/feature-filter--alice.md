@@ -12,7 +12,7 @@ completed-tasks:
 next-steps:
   - Add 400 response when status param is not all|active|completed
   - Add a test for the invalid-value 400 path
-  - Run viko validate, then this feature is done
+  - Run voka validate, then this feature is done
 open-questions:
   - 'RESOLVED: filter applies server-side (decided 2026-07-17)'
   - 'RESOLVED: status-only for v1, no date range (scope creep)'

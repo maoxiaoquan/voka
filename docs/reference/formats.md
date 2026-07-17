@@ -1,6 +1,6 @@
 # Artifact Formats
 
-All viko artifacts share one physical shape: **YAML frontmatter + structured Markdown body**. Each kind has its own frontmatter schema.
+All voka artifacts share one physical shape: **YAML frontmatter + structured Markdown body**. Each kind has its own frontmatter schema.
 
 ## Spec
 

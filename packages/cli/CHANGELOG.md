@@ -1,4 +1,4 @@
-# @viko/cli
+# @voka/cli
 
 ## 0.0.2
 
@@ -6,6 +6,6 @@
 
 - Initial public release preparation.
 - Updated dependencies
-  - @viko/core@0.0.2
-  - @viko/adapters@0.0.2
-  - @viko/generator@0.0.2
+  - @voka/core@0.0.2
+  - @voka/adapters@0.0.2
+  - @voka/generator@0.0.2

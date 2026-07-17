@@ -1,5 +1,5 @@
 {
-  "name": "viko",
+  "name": "voka",
   "private": true,
   "description": "Contracts, workflows, and skills for any AI coding agent.",
   "packageManager": "pnpm@9.12.0",
@@ -14,8 +14,8 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "pnpm -r run typecheck",
-    "docs": "pnpm --filter viko-docs dev",
-    "docs:build": "pnpm --filter viko-docs build",
+    "docs": "pnpm --filter voka-docs dev",
+    "docs:build": "pnpm --filter voka-docs build",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "pnpm build && changeset publish"

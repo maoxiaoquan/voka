@@ -1,8 +1,8 @@
 /**
- * viko new —— artifact 脚手架。
+ * voka new —— artifact 脚手架。
  *
  * 支持 new spec / new session / new change。生成合法的 frontmatter + 模板正文，
- * 生成后可直接通过 viko validate。
+ * 生成后可直接通过 voka validate。
  *
  * 交互式（默认）：用 inquirer 收集 title 等。
  * 非交互：--id / --title / --target-spec 等参数可直接传入，便于 AI agent 调用。
@@ -55,7 +55,7 @@ export async function scaffold(
 
 function requireId(opts: ScaffoldOptions, kind: ScaffoldKind): string {
   if (!opts.id) {
-    throw new Error(`--id is required for "viko new ${kind}" (kebab-case, e.g. user-auth)`);
+    throw new Error(`--id is required for "voka new ${kind}" (kebab-case, e.g. user-auth)`);
   }
   return opts.id;
 }
@@ -90,7 +90,7 @@ Describe what this part of the system does and why it exists.
 - WHEN <condition>
 - THEN <expectation>
 `;
-  const relativePath = `viko/specs/${id}/spec.md`;
+  const relativePath = `voka/specs/${id}/spec.md`;
   const abs = resolve(rootDir, relativePath);
   await mkdir(dirname(abs), { recursive: true });
   await writeFile(abs, content);
@@ -122,14 +122,14 @@ completed-tasks: []
 next-steps:
   - Start here
 open-questions: []
-last-agent: viko
+last-agent: voka
 updated-at: just-created
 ---
 
 # ${resolvedTitle}
 
 Track the current development line here. This file is what the next agent reads first
-(via \`viko status\`) to pick up where you left off.
+(via \`voka status\`) to pick up where you left off.
 
 ## Current Goal
 
@@ -141,7 +141,7 @@ Track the current development line here. This file is what the next agent reads 
 
 ## Open Questions
 `;
-  const relativePath = `viko/sessions/${sessionId}.md`;
+  const relativePath = `voka/sessions/${sessionId}.md`;
   const abs = resolve(rootDir, relativePath);
   await mkdir(dirname(abs), { recursive: true });
   await writeFile(abs, content);
@@ -156,7 +156,7 @@ async function scaffoldChange(
   targetSpec: string | undefined,
 ): Promise<ScaffoldResult> {
   if (!targetSpec) {
-    throw new Error('--target-spec is required for "viko new change"');
+    throw new Error('--target-spec is required for "voka new change"');
   }
   const resolvedTitle = title ?? humanize(id);
   const content = `---
@@ -183,7 +183,7 @@ requires: []
 ## REMOVED
 <!-- Optional: include Reason and Migration -->
 `;
-  const relativePath = `viko/changes/${id}/change.md`;
+  const relativePath = `voka/changes/${id}/change.md`;
   const abs = resolve(rootDir, relativePath);
   await mkdir(dirname(abs), { recursive: true });
   await writeFile(abs, content);
@@ -231,9 +231,9 @@ references: []
 ## Done When
 - [ ] description states only the trigger (never the workflow) — see [[writing-skills]]
 - [ ] At least one pressure-test pattern present
-- [ ] \`viko validate\` passes
+- [ ] \`voka validate\` passes
 `;
-  const relativePath = `viko/skills/${id}/skill.md`;
+  const relativePath = `voka/skills/${id}/skill.md`;
   const abs = resolve(rootDir, relativePath);
   await mkdir(dirname(abs), { recursive: true });
   await writeFile(abs, content);
@@ -251,5 +251,5 @@ function humanize(id: string): string {
 /** 给 CLI action 用：成功提示 */
 export function announceScaffold(kind: string, relativePath: string): string {
   return `${chalk.green('✓ Created')} ${chalk.cyan(kind)} at ${chalk.gray(relativePath)}
-  ${chalk.gray('Next: edit the file, then run `viko validate`')}`;
+  ${chalk.gray('Next: edit the file, then run `voka validate`')}`;
 }
